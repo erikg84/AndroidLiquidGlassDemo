@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Wrenchworks · Liquid Glass v2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #f0eee9; font-family: 'Inter', system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  ::-webkit-scrollbar { width: 0; height: 0; display: none; }
+  body { scrollbar-width: none; }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="theme.jsx"></script>
+<script type="text/babel" src="screen-wrenchworks.jsx"></script>
+<script type="text/babel" src="wrenchworks-sheets.jsx"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+function Phone({ children, width = 390, height = 844 }) {
+  return (
+    <div style={{
+      width, height, borderRadius: 54, position: 'relative', overflow: 'hidden',
+      background: '#000',
+      boxShadow: '0 0 0 11px #1a1613, 0 0 0 13px #3a2f28, 0 40px 80px rgba(0,0,0,0.3)',
+    }}>
+      <div style={{
+        position: 'absolute', top: 11, left: '50%', transform: 'translateX(-50%)',
+        width: 124, height: 36, borderRadius: 20, background: '#000', zIndex: 300,
+      }} />
+      <div style={{
+        position: 'absolute', bottom: 8, left: '50%', transform: 'translateX(-50%)',
+        width: 134, height: 5, borderRadius: 3, background: 'rgba(255,247,237,0.4)', zIndex: 300,
+      }} />
+      {children}
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <DesignCanvas>
+      <DCSection
+        id="home"
+        title="Wrenchworks · v2"
+        subtitle="Search pinned at the top (16px side + top padding). Product grid is furniture + tools with real iconographic art. Nav unchanged."
+      >
+        <DCArtboard id="ww-v2" label="Home · Liquid Glass" width={390} height={844}>
+          <Phone><WrenchworksHomeV2 /></Phone>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection
+        id="sheets"
+        title="Bottom sheets · for this UI"
+        subtitle="Floating inset glass, rounded all four corners, hovering above the content and nav. Four patterns by detent."
+      >
+        <DCArtboard id="sh-product" label="01 · Medium — product detail" width={390} height={844}>
+          <Sheet_WWProduct />
+        </DCArtboard>
+        <DCArtboard id="sh-filters" label="02 · Large — filters" width={390} height={844}>
+          <Sheet_WWFilters />
+        </DCArtboard>
+        <DCArtboard id="sh-store" label="03 · Small — pickup store" width={390} height={844}>
+          <Sheet_WWStore />
+        </DCArtboard>
+        <DCArtboard id="sh-cart" label="04 · Toast — added to cart" width={390} height={844}>
+          <Sheet_WWCart />
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
