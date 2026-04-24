@@ -7,10 +7,26 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.myapplication.model.sampleProducts
+import com.example.myapplication.model.Product
 import com.example.myapplication.ui.theme.MyApplicationTheme
 import com.example.myapplication.ui.theme.WW
 import dev.chrisbanes.haze.HazeState
+
+private val previewProduct = Product(
+    id = 1,
+    name = "Walnut Lounge Chair",
+    category = "Furniture",
+    department = "Furniture",
+    price = 489,
+    originalPrice = 649,
+    discountPercent = 25,
+    rating = 4.5f,
+    reviewCount = 312,
+    emoji = "🪑",
+    colorArgb = 0xFFE8DDD0L,
+    description = "Hand-crafted from sustainably sourced walnut with premium cushioning.",
+    isSaved = false,
+)
 
 // ── Light theme previews ────────────────────────────────────
 
@@ -21,7 +37,7 @@ private fun ProductDetailSheetPreview() {
     MyApplicationTheme {
         Box(Modifier.fillMaxSize().background(WW.Bg)) {
             ProductDetailSheet(
-                product = sampleProducts.first(),
+                product = previewProduct,
                 hazeState = hazeState,
                 onDismiss = {},
                 onAddToCart = {},
@@ -52,6 +68,7 @@ private fun PickupStoreSheetPreview() {
     MyApplicationTheme {
         Box(Modifier.fillMaxSize().background(WW.Bg)) {
             PickupStoreSheet(
+                stores = emptyList(),
                 hazeState = hazeState,
                 onDismiss = {},
             )
@@ -82,7 +99,7 @@ private fun ProductDetailSheetDarkPreview() {
     MyApplicationTheme(darkTheme = true) {
         Box(Modifier.fillMaxSize().background(WW.Bg)) {
             ProductDetailSheet(
-                product = sampleProducts.first(),
+                product = previewProduct,
                 hazeState = hazeState,
                 onDismiss = {},
                 onAddToCart = {},
@@ -113,6 +130,7 @@ private fun PickupStoreSheetDarkPreview() {
     MyApplicationTheme(darkTheme = true) {
         Box(Modifier.fillMaxSize().background(WW.Bg)) {
             PickupStoreSheet(
+                stores = emptyList(),
                 hazeState = hazeState,
                 onDismiss = {},
             )

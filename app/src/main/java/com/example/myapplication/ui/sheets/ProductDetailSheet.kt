@@ -90,7 +90,7 @@ fun ProductDetailSheet(
                         modifier = Modifier
                             .size(96.dp)
                             .clip(RoundedCornerShape(12.dp))
-                            .background(product.placeholderColor),
+                            .background(Color(product.colorArgb)),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(product.emoji, fontSize = 36.sp)

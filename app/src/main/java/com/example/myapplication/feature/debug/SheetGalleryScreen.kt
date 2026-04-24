@@ -34,7 +34,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.myapplication.model.sampleProducts
+import com.example.myapplication.model.Product
 import com.example.myapplication.ui.sheets.AddedToCartSheet
 import com.example.myapplication.ui.sheets.FiltersSheet
 import com.example.myapplication.ui.sheets.PickupStoreSheet
@@ -49,6 +49,22 @@ import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.launch
 
 private enum class SheetType { PRODUCT_DETAIL, FILTERS, PICKUP_STORE, ADDED_TO_CART }
+
+private val debugProduct = Product(
+    id = 1,
+    name = "Walnut Lounge Chair",
+    category = "Furniture",
+    department = "Furniture",
+    price = 489,
+    originalPrice = 649,
+    discountPercent = 25,
+    rating = 4.5f,
+    reviewCount = 312,
+    emoji = "🪑",
+    colorArgb = 0xFFE8DDD0L,
+    description = "Hand-crafted from sustainably sourced walnut with premium cushioning.",
+    isSaved = false,
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -141,7 +157,7 @@ fun SheetGalleryScreen(hazeState: HazeState) {
         // Active sheets
         when (activeSheet) {
             SheetType.PRODUCT_DETAIL -> ProductDetailSheet(
-                product = sampleProducts.first(),
+                product = debugProduct,
                 hazeState = hazeState,
                 onDismiss = { activeSheet = null },
                 onAddToCart = { activeSheet = SheetType.ADDED_TO_CART },
@@ -152,6 +168,7 @@ fun SheetGalleryScreen(hazeState: HazeState) {
                 onDismiss = { activeSheet = null },
             )
             SheetType.PICKUP_STORE -> PickupStoreSheet(
+                stores = emptyList(),
                 hazeState = hazeState,
                 onDismiss = { activeSheet = null },
             )

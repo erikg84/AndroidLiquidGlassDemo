@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.example.myapplication.ui.theme.WW
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.HazeTint
@@ -25,6 +26,7 @@ fun LiquidGlassSurface(
     hazeState: HazeState,
     modifier: Modifier = Modifier,
     shape: Shape = RoundedCornerShape(32.dp),
+    backgroundColor: Color = WW.Bg,
     tint: Color = Color.White.copy(alpha = 0.48f),
     blurRadius: Dp = 24.dp,
     content: @Composable BoxScope.() -> Unit,
@@ -35,6 +37,7 @@ fun LiquidGlassSurface(
             .hazeEffect(
                 state = hazeState,
                 style = HazeStyle(
+                    backgroundColor = backgroundColor,
                     tint = HazeTint(tint),
                     blurRadius = blurRadius,
                     noiseFactor = 0.03f,

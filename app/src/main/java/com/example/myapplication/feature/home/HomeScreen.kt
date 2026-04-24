@@ -94,7 +94,7 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     contentPadding = PaddingValues(end = 4.dp),
                 ) {
-                    itemsIndexed(categories) { index, category ->
+                    itemsIndexed(homeDepartments) { index, category ->
                         WWChip(
                             label = category,
                             active = index == uiState.selectedCategory,
@@ -141,6 +141,7 @@ fun HomeScreen(
 
     if (uiState.showPickupStore) {
         PickupStoreSheet(
+            stores = uiState.stores,
             hazeState = hazeState,
             onDismiss = { viewModel.onDismissPickupStore() },
         )

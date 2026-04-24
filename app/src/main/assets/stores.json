@@ -1,0 +1,7 @@
+[
+  {"id":1,"name":"North Irving","address":"3201 W Walnut Hill Ln","city":"Irving, TX 75038","distance":"2.3 mi","stock":"In stock","stockCount":6,"isActive":true,"isLowStock":false,"readyTime":"Ready in 20 min","phone":"(972) 555-0142","hours":"Mon-Sat 7am-9pm, Sun 8am-8pm"},
+  {"id":2,"name":"Plano West","address":"5600 Legacy Dr","city":"Plano, TX 75024","distance":"5.8 mi","stock":"In stock","stockCount":12,"isActive":false,"isLowStock":false,"readyTime":"Ready today","phone":"(972) 555-0287","hours":"Mon-Sat 7am-9pm, Sun 8am-8pm"},
+  {"id":3,"name":"Lewisville","address":"1751 S Stemmons Fwy","city":"Lewisville, TX 75067","distance":"9.1 mi","stock":"Low stock","stockCount":2,"isActive":false,"isLowStock":true,"readyTime":"Ready tomorrow","phone":"(972) 555-0391","hours":"Mon-Sat 8am-8pm, Sun 9am-7pm"},
+  {"id":4,"name":"Frisco","address":"8100 State Hwy 121","city":"Frisco, TX 75034","distance":"12.4 mi","stock":"In stock","stockCount":9,"isActive":false,"isLowStock":false,"readyTime":"Ready today","phone":"(214) 555-0458","hours":"Mon-Sat 7am-9pm, Sun 8am-8pm"},
+  {"id":5,"name":"Grapevine","address":"2501 E Grapevine Mills Cir","city":"Grapevine, TX 76051","distance":"8.6 mi","stock":"In stock","stockCount":4,"isActive":false,"isLowStock":false,"readyTime":"Ready today","phone":"(817) 555-0519","hours":"Mon-Sat 8am-9pm, Sun 9am-8pm"}
+]

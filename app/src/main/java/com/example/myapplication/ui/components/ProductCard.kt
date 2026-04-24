@@ -52,7 +52,7 @@ fun ProductCard(
                 .fillMaxWidth()
                 .aspectRatio(1f)
                 .clip(RoundedCornerShape(12.dp))
-                .background(product.placeholderColor),
+                .background(Color(product.colorArgb)),
             contentAlignment = Alignment.Center,
         ) {
             Text(

@@ -29,7 +29,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.myapplication.model.PickupStore
-import com.example.myapplication.model.sampleStores
 import com.example.myapplication.ui.components.LiquidGlassDragHandle
 import com.example.myapplication.ui.components.LiquidGlassSurface
 import com.example.myapplication.ui.theme.WW
@@ -41,6 +40,7 @@ import dev.chrisbanes.haze.HazeState
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PickupStoreSheet(
+    stores: List<PickupStore>,
     hazeState: HazeState,
     onDismiss: () -> Unit,
 ) {
@@ -65,7 +65,7 @@ fun PickupStoreSheet(
                 LiquidGlassDragHandle()
 
                 Text(
-                    text = "PICKUP · 3 STORES NEARBY",
+                    text = "PICKUP · ${stores.size} STORES NEARBY",
                     style = TextStyle(
                         fontFamily = WWMono,
                         fontSize = 9.sp,
@@ -87,7 +87,7 @@ fun PickupStoreSheet(
                 )
                 Spacer(Modifier.height(14.dp))
 
-                sampleStores.forEach { store ->
+                stores.forEach { store ->
                     StoreRow(store)
                     Spacer(Modifier.height(6.dp))
                 }

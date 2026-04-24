@@ -51,6 +51,7 @@ fun FloatingNavBar(
             .hazeEffect(
                 state = hazeState,
                 style = HazeStyle(
+                    backgroundColor = WW.Bg,
                     tint = HazeTint(Color.White.copy(alpha = 0.48f)),
                     blurRadius = blurRadius,
                     noiseFactor = 0.03f,

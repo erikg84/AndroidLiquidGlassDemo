@@ -80,7 +80,7 @@ fun AppNavHost(
             composable(AppDestinations.HOME.route) {
                 HomeScreen(hazeState, onScrollingChanged = { isScrolling = it })
             }
-            composable(AppDestinations.SHOP.route) { ShopScreen() }
+            composable(AppDestinations.SHOP.route) { ShopScreen(hazeState, onScrollingChanged = { isScrolling = it }) }
             composable(AppDestinations.YOU.route) { YouScreen() }
             composable(AppDestinations.STORE.route) { StoreScreen() }
             composable(AppDestinations.CART.route) { CartScreen() }
