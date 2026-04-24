@@ -35,6 +35,7 @@ fun LiquidGlassSurface(
             .hazeEffect(
                 state = hazeState,
                 style = HazeStyle(
+                    backgroundColor = Color.White,
                     tint = HazeTint(tint),
                     blurRadius = blurRadius,
                     noiseFactor = 0.03f,
